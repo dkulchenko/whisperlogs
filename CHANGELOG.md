@@ -1,5 +1,48 @@
 # Changelog
 
+## v0.8.16 - 2026-12-09
+
+### Security updates
+
+- Build the Docker image on Erlang/OTP 29.2, which fixes CVE-2026-129343 (CRITICAL) and
+  CVE-2026-123639 (HIGH) in the TLS stack. The syslog TLS listener requires client
+  certificates, so it was exposed to both: an unauthenticated peer could keep a
+  scheduler busy for minutes with an unordered certificate chain, and a subordinate CA
+  in the client CA bundle could issue client certificates for names its name
+  constraints exclude.
+- Build the standalone binaries' assets with Node.js 26.15.0, a Node.js security release
+  with four HIGH fixes. Node.js is used only at build time and does not ship in the
+  binaries.
+
+OTP 29.2 and Node.js 26.15.0 are less than three days old. They ship ahead of the usual
+wait because their advisories are rated High or Critical.
+
+### Dependency updates
+
+- Upgrade Ecto and Ecto SQL to 3.15.0, Postgrex to 0.23.0, ecto_sqlite3 to 0.27.0 with
+  exqlite 0.44.0 (SQLite 3.55.0), bcrypt_elixir to 4.0.0, which no longer depends on
+  Comeonin, date_time_parser to 1.5.0, and Swoosh to 1.31.0.
+- Ecto 3.15 counts string lengths in codepoints by default. The password length rule
+  keeps counting characters as people see them, so passwords that were accepted before
+  still are.
+- date_time_parser 1.5.0 fixes how search time filters read "p.m." and two-digit years
+  that start with 0, and reads the `CET`, `EET`, and `WET` abbreviations as
+  `Europe/Brussels`, `Europe/Athens`, and `Europe/Lisbon`.
+
+### Known issues
+
+- The standalone binaries stay on Erlang/OTP 29.1 because Burrito publishes no newer
+  prebuilt runtime, so they remain exposed to both OTP advisories above when the syslog
+  TLS listener is enabled. Run the Docker image for syslog over TLS, or allow only
+  trusted senders to reach the TLS syslog port.
+- Phoenix LiveView 1.2.16, which fixes CVE-2026-144442 (MEDIUM), is not included: it was
+  released today and waits the usual three days. The advisory covers
+  `Phoenix.Component.dynamic_tag/1`, which WhisperLogs does not use, so it is not exposed.
+
+### Upgrade notes
+
+- No database migration, configuration change, or manual maintenance is required.
+
 ## v0.8.15 - 2026-11-24
 
 ### Standalone binaries
