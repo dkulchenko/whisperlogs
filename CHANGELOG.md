@@ -1,5 +1,57 @@
 # Changelog
 
+## v0.8.17 - 2026-12-16
+
+### Security updates
+
+- Upgrade Phoenix to 1.8.18, which fixes CVE-2026-121807 (HIGH): one large long-poll
+  request or WebSocket frame on the LiveView socket, sent without signing in, could
+  raise server memory by hundreds of megabytes.
+- Upgrade Phoenix LiveView to 1.2.17, which fixes CVE-2026-134907 (HIGH) in file upload
+  registration, CVE-2026-147458 (MEDIUM), where a join that swapped its session and
+  static tokens skipped the `live_session` `on_mount` hooks, CVE-2026-144442 (MEDIUM) in
+  `dynamic_tag/1`, and CVE-2026-144882 (LOW). WhisperLogs has no file uploads and does
+  not use `dynamic_tag/1`.
+- Upgrade Mint to 1.12.1 and HPAX to 1.1.1 for the HTTP client behind alert webhooks,
+  Pushover, and S3 exports. Mint fixes CVE-2026-144982 (CRITICAL), a hostname check
+  skipped when the trust store holds a server's own certificate, CVE-2026-140329 (HIGH),
+  and four MEDIUM advisories in which a malicious server could exhaust client memory or
+  CPU. WhisperLogs uses the system trust store and HTTP/1, so neither the Critical nor the
+  High advisory applied by default. HPAX fixes three MEDIUM advisories.
+- Upgrade Postgrex to 0.23.1, which fixes CVE-2026-151446 (HIGH): with
+  `channel_binding: :require`, a server could skip proving that it knows the password.
+  Postgrex 0.23.0 is retired for this reason. WhisperLogs does not set that option.
+- Upgrade Swoosh to 1.31.1, which rejects line breaks and control characters in email
+  addresses, headers, and subjects instead of allowing SMTP command and header injection
+  (GHSA-qvfg-97fv-4gh6).
+- Upgrade Plug to 1.20.6, which limits query parameters, JSON decoding memory, and
+  multipart headers (CVE-2026-130409, CVE-2026-135639), and Decimal to 3.2.1, which fixes
+  CVE-2026-137152 (MEDIUM).
+
+Phoenix LiveView 1.2.17, Mint 1.12.1, and Postgrex 0.23.1 are less than three days old.
+They ship ahead of the usual wait because their advisories are rated High or Critical.
+
+### Dependency updates
+
+- Upgrade Bandit to 1.16.0, which compresses responses at zlib level 4 by default (about
+  30% less CPU for slightly larger bodies) and keeps one-off HTTP/2 response headers out
+  of the HPACK table, phoenix_ecto to 4.7.1, and WebSock to 0.5.4.
+- Build assets with Tailwind CSS 4.3.5.
+- Run the daily vulnerability scan with Grype 0.122.1.
+
+### Known issues
+
+- The standalone binaries stay on Erlang/OTP 29.1 because Burrito still publishes no
+  prebuilt runtime for 29.1.3 or 29.2. They remain exposed to the OTP advisories fixed
+  in v0.8.16 when the syslog TLS listener is enabled. Run the Docker image for syslog
+  over TLS, or allow only trusted senders to reach the TLS syslog port.
+- Phoenix 1.8.19 and Phoenix LiveView 1.2.18 are not included: they are less than three
+  days old and fix no High or Critical advisory.
+
+### Upgrade notes
+
+- No database migration, configuration change, or manual maintenance is required.
+
 ## v0.8.16 - 2026-12-09
 
 ### Security updates
