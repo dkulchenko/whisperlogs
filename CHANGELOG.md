@@ -1,5 +1,38 @@
 # Changelog
 
+## v0.8.18 - 2026-12-20
+
+### Security updates
+
+- Build the Docker image on Debian `trixie-20261218-slim`, which ships shadow
+  1:4.17.5-0+deb13u1 (DSA-6714-1) and fixes CVE-2026-150246 (HIGH) in `login.defs` and
+  `passwd`: a local attacker who controls an argument a privileged process passes to
+  `usermod` could overwrite the system password file. WhisperLogs never runs the
+  account management tools, but the vulnerable packages were in the image.
+
+The new Debian base is less than three days old. It ships ahead of the usual wait
+because the advisory is rated High.
+
+### Dependency updates
+
+- Upgrade Phoenix to 1.8.19, which rejects `.` and `..` as whole path parameters in
+  verified routes and ships the phoenix.js fixes 1.8.18 listed but left out.
+- Upgrade Phoenix LiveView to 1.2.18, which fixes a component being destroyed although
+  the server re-rendered it while it was being removed.
+- Run the daily vulnerability scan with Grype 0.124.0.
+- Build the standalone binaries' assets with Node.js 26.15.1.
+
+### Known issues
+
+- The standalone binaries stay on Erlang/OTP 29.1 because Burrito still publishes no
+  prebuilt runtime for 29.1.3 or 29.2. They remain exposed to the OTP advisories fixed
+  in v0.8.16 when the syslog TLS listener is enabled. Run the Docker image for syslog
+  over TLS, or allow only trusted senders to reach the TLS syslog port.
+
+### Upgrade notes
+
+- No database migration, configuration change, or manual maintenance is required.
+
 ## v0.8.17 - 2026-12-16
 
 ### Security updates

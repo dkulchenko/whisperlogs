@@ -7,12 +7,12 @@
 # This file is based on these images:
 #
 #   - https://hub.docker.com/r/hexpm/elixir/tags - for the build image
-#   - https://hub.docker.com/_/debian/tags?name=trixie-20261123-slim - for the release image
+#   - https://hub.docker.com/_/debian/tags?name=trixie-20261218-slim - for the release image
 #   - https://pkgs.org/ - resource for finding needed packages
 #   - Ex: docker.io/hexpm/elixir:1.20.5-erlang-29.2-debian-trixie-20261123-slim
 #
 ARG BUILDER_IMAGE="docker.io/hexpm/elixir:1.20.5-erlang-29.2-debian-trixie-20261123-slim@sha256:0f79ca207fc3e2974f95b5f820361dd771262d91217e9ac4d62a91483fee6b05"
-ARG RUNNER_IMAGE="docker.io/debian:trixie-20261123-slim@sha256:8aa5a7bf5a1955bddbe7d74fcdd0b91ab30e74362a8b73af672b0481b35b44a0"
+ARG RUNNER_IMAGE="docker.io/debian:trixie-20261218-slim@sha256:faa19aad47c2bab02ff384beff2e98af8a452d6a089015a639b502e123d48979"
 
 FROM ${BUILDER_IMAGE} AS builder
 

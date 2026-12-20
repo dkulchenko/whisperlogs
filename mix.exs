@@ -4,7 +4,7 @@ defmodule WhisperLogs.MixProject do
   def project do
     [
       app: :whisperlogs,
-      version: "0.8.17",
+      version: "0.8.18",
       elixir: "~> 1.17",
       elixirc_paths: elixirc_paths(Mix.env()),
       start_permanent: Mix.env() == :prod,
@@ -66,14 +66,14 @@ defmodule WhisperLogs.MixProject do
   defp deps do
     [
       {:bcrypt_elixir, "~> 4.0"},
-      {:phoenix, "~> 1.8.18"},
+      {:phoenix, "~> 1.8.19"},
       {:phoenix_ecto, "~> 4.5"},
       {:ecto_sql, "~> 3.15"},
       {:postgrex, "~> 0.23.1"},
       {:ecto_sqlite3, "~> 0.27.0"},
       {:phoenix_html, "~> 4.1"},
       {:phoenix_live_reload, "~> 1.7", only: :dev},
-      {:phoenix_live_view, "~> 1.2.17"},
+      {:phoenix_live_view, "~> 1.2.18"},
       {:lazy_html, "~> 0.1.16", only: :test},
       {:phoenix_live_dashboard, "~> 0.9.1"},
       {:esbuild, "~> 0.10", runtime: Mix.env() == :dev},
